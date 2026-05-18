@@ -13,7 +13,7 @@
   --rule: #E2E2DD;
   --rule-dark: #CCCCC6;
 
-  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-display: 'Instrument Sans-serif', Inter, sans-serif;
   --font-body: 'Inter', -apple-system, sans-serif;
 
   --background: oklch(0.97 0.003 90);
