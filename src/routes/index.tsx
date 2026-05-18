@@ -42,14 +42,14 @@ const media = [
     publication: 'Vanguard',
     title: 'How Tayo Adebayo is shaping the future of clean energy design in Nigeria',
     year: '2023',
-    url: 'https://guardian.ng/features/how-firstangles-tayo-adebayo-is-making-a-difference-in-the-nigerian-tech-space/',
+    url: 'https://www.vanguardngr.com/2022/11/businesses-can-build-lasting-success-by-prioritizing-a-user-centric-approach-tayo-adebayo/',
   },
 ]
 
 const socials = [
   { label: 'Instagram', href: 'https://www.instagram.com/tayoadebayo.m/' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tayoadebayo/' },
-  { label: 'Email', href: 'mailto:hi@tayo.work' },
+  { label: 'Email', href: 'mailto:contact@tayo.work' },
 ]
 
 export default function Portfolio() {
