@@ -275,7 +275,7 @@ export default function Portfolio() {
                   </h3>
                   <span
                     style={{
-                      fontSize: '14px',
+                      fontSize: '12px',
                       fontWeight: 500,
                       letterSpacing: '0.08em',
                       textTransform: 'uppercase',
