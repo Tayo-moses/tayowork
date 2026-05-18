@@ -12,7 +12,7 @@ const projects = [
     url: 'https://rivy.co',
   },
   {
-    name: 'EnergyStack',
+    name: 'Energystack',
     description: 'A curated storefront for reliable solar products in Nigeria.',
     category: 'E-commerce · Energy',
     url: 'https://energystack.rivy.co/',
@@ -137,10 +137,9 @@ export default function Portfolio() {
             style={{ marginBottom: '56px' }}
           >
             {[
-              'I live in Lagos, Nigeria.',
-              'I founded Firstangle, a design agency company. We worked on a couple of brand identity projects for company in Nigeria, UK and the US. But, we are pivoting to industrial design agency.',
-              'I currently work at Rivy, where I lead design for product like Energystack and Rivy, leading the adoption of clean energy and making energy, power accessible for Africans through financing.',
-              'I founded Leafmover, an AI-driven tool that helps small businesses sell their products and services online. We created Copicart, an ecommerce store for gadgets and everyday essentials.',
+              'I founded Firstangle, a design agency where we worked on brand identity and digital experiences for startups and businesses across Africa, the UK, and the US. Today, we’re evolving the studio toward industrial and product design, exploring how thoughtful physical and digital products can solve practical problems across African markets.',
+              'I currently lead design at Rivy, where I work on products like Energystack and Rivy, helping make clean energy and power more accessible through financing and technology.',
+              'I also founded Leafmover, an AI-driven platform that helps small businesses sell products and services online, alongside Copicart, an ecommerce store focused on gadgets and everyday essentials.',
               "At my core, I'm a designer who loves crafting products with a high level of polish.",
             ].map((para, i) => (
               <p
