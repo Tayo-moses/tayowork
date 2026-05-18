@@ -137,7 +137,7 @@ export default function Portfolio() {
             style={{ marginBottom: '56px' }}
           >
             {[
-            
+              'I live in Lagos, Nigeria.',
               'I founded Firstangle, a design agency where we worked on brand identity and digital experiences for startups and businesses across Africa, the UK, and the US. Today, we’re evolving the studio toward industrial and product design, exploring how thoughtful physical and digital products can solve practical problems across African markets.',
               'I currently lead design at Rivy, where I work on products like Energystack and Rivy, helping make clean energy and power more accessible through financing and technology.',
               'I also founded Leafmover, an AI-driven platform that helps small businesses sell products and services online, alongside Copicart, an ecommerce store focused on gadgets and everyday essentials.',
@@ -146,7 +146,7 @@ export default function Portfolio() {
               <p
                 key={i}
                 style={{
-                  fontSize: '17px',
+                  fontSize: '16px',
                   lineHeight: 1.75,
                   color: i === 0 ? 'var(--ink-secondary)' : 'var(--ink)',
                   marginBottom: i < 4 ? '20px' : 0,
@@ -175,7 +175,7 @@ export default function Portfolio() {
                 rel="noopener noreferrer"
                 className="link-underline"
                 style={{
-                  fontSize: '13px',
+                  fontSize: '14px',
                   color: 'var(--ink-secondary)',
                   textDecoration: 'none',
                   fontWeight: 400,
@@ -227,7 +227,7 @@ export default function Portfolio() {
           <span className="section-label animate-in">Projects</span>
           <span
             className="animate-in"
-            style={{ fontSize: '12px', color: 'var(--ink-tertiary)' }}
+            style={{ fontSize: '14px', color: 'var(--ink-tertiary)' }}
           >
             {projects.length} projects
           </span>
@@ -275,7 +275,7 @@ export default function Portfolio() {
                   </h3>
                   <span
                     style={{
-                      fontSize: '11px',
+                      fontSize: '14px',
                       fontWeight: 500,
                       letterSpacing: '0.08em',
                       textTransform: 'uppercase',
