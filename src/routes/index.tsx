@@ -137,10 +137,10 @@ export default function Portfolio() {
             style={{ marginBottom: '56px' }}
           >
             {[
-              // 'I live in Lagos, Nigeria.',
-              'I founded Firstangle, a design agency where we worked on brand identity and digital experiences for startups and businesses across Africa, the UK, and the US. Today, we’re evolving the studio toward industrial and product design, exploring how thoughtful physical and digital products can solve practical problems across African markets.',
+              'I live in Lagos, Nigeria.',
               'I currently lead design at Rivy, where I work on products like Energystack and Rivy, helping make clean energy and power more accessible through financing and technology.',
-              'I also founded Leafmover, an AI-driven platform that helps small businesses sell products and services online. I also built Copicart, an ecommerce store selling gadgets and everyday essentials.',
+              'I founded Firstangle, a design agency where we worked on brand identity and digital experiences for startups and businesses across Africa, the UK, and the US. Today, we’re evolving the studio toward industrial and product design, exploring how thoughtful physical and digital products can solve practical problems across African markets.',
+              'I also founded Leafmover, an AI-driven platform that helps small businesses sell products and services online. I am also building Copicart, an ecommerce store selling gadgets and everyday essentials.',
               // "At my core, I'm a designer who loves crafting products with a high level of polish.",
             ].map((para, i) => (
               <p
