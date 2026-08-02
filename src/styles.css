@@ -213,6 +213,42 @@
   border-color: var(--rule);
 }
 
+/* Editorial split layout — alternating text/image sections */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.split-grid.reverse > .split-image {
+  order: -1;
+}
+
+@media (max-width: 860px) {
+  .split-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .split-grid.reverse > .split-image {
+    order: 0;
+  }
+}
+
+/* Principles grid */
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px 56px;
+}
+
+@media (max-width: 720px) {
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Section label */
 .section-label {
   font-family: var(--font-body);

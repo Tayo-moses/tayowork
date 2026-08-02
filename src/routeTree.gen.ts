@@ -14,6 +14,7 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkRivyRouteImport } from './routes/work/rivy'
+import { Route as WorkLeafmoverRouteImport } from './routes/work/leafmover'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 
 const ResumeRoute = ResumeRouteImport.update({
@@ -41,6 +42,11 @@ const WorkRivyRoute = WorkRivyRouteImport.update({
   path: '/work/rivy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkLeafmoverRoute = WorkLeafmoverRouteImport.update({
+  id: '/work/leafmover',
+  path: '/work/leafmover',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/blog/$slug',
   path: '/blog/$slug',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/work/leafmover': typeof WorkLeafmoverRoute
   '/work/rivy': typeof WorkRivyRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/work/leafmover': typeof WorkLeafmoverRoute
   '/work/rivy': typeof WorkRivyRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/work/leafmover': typeof WorkLeafmoverRoute
   '/work/rivy': typeof WorkRivyRoute
 }
 export interface FileRouteTypes {
@@ -80,9 +89,17 @@ export interface FileRouteTypes {
     | '/projects'
     | '/resume'
     | '/blog/$slug'
+    | '/work/leafmover'
     | '/work/rivy'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/projects' | '/resume' | '/blog/$slug' | '/work/rivy'
+  to:
+    | '/'
+    | '/contact'
+    | '/projects'
+    | '/resume'
+    | '/blog/$slug'
+    | '/work/leafmover'
+    | '/work/rivy'
   id:
     | '__root__'
     | '/'
@@ -90,6 +107,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/resume'
     | '/blog/$slug'
+    | '/work/leafmover'
     | '/work/rivy'
   fileRoutesById: FileRoutesById
 }
@@ -99,6 +117,7 @@ export interface RootRouteChildren {
   ProjectsRoute: typeof ProjectsRoute
   ResumeRoute: typeof ResumeRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  WorkLeafmoverRoute: typeof WorkLeafmoverRoute
   WorkRivyRoute: typeof WorkRivyRoute
 }
 
@@ -139,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkRivyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/leafmover': {
+      id: '/work/leafmover'
+      path: '/work/leafmover'
+      fullPath: '/work/leafmover'
+      preLoaderRoute: typeof WorkLeafmoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/blog/$slug'
@@ -155,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsRoute: ProjectsRoute,
   ResumeRoute: ResumeRoute,
   BlogSlugRoute: BlogSlugRoute,
+  WorkLeafmoverRoute: WorkLeafmoverRoute,
   WorkRivyRoute: WorkRivyRoute,
 }
 export const routeTree = rootRouteImport

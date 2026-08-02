@@ -21,7 +21,7 @@ const projects = [
     name: 'Leafmover',
     description: 'A modern platform helping African businesses run and grow online.',
     category: 'SaaS · Commerce',
-    url: 'https://leafmover.com',
+    url: '/work/leafmover',
   },
   {
     name: 'Copicart',
