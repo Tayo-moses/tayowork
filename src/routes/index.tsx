@@ -9,7 +9,7 @@ const projects = [
     name: 'Rivy',
     description: 'Climate finance infrastructure powering clean energy access in Africa.',
     category: 'Climate · Finance',
-    url: 'https://rivy.co',
+    url: '/work/rivy',
   },
   {
     name: 'Energystack',
@@ -234,12 +234,13 @@ export default function Portfolio() {
         </div>
 
         <div>
-          {projects.map((project, i) => (
+          {projects.map((project, i) => {
+            const isInternal = project.url.startsWith('/')
+            return (
             <a
               key={project.name}
               href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(!isInternal && { target: '_blank', rel: 'noopener noreferrer' })}
               className={`project-row animate-in delay-${i + 2}`}
               style={{
                 display: 'flex',
@@ -317,7 +318,8 @@ export default function Portfolio() {
                 </svg>
               </div>
             </a>
-          ))}
+            )
+          })}
         </div>
       </section>
 
