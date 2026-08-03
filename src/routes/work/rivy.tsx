@@ -145,25 +145,6 @@ function Figure({
   )
 }
 
-function Placeholder({ label }: { label: string }) {
-  return (
-    <div
-      style={{
-        margin: '40px 0',
-        padding: '28px 24px',
-        border: '1px dashed var(--rule-dark)',
-        borderRadius: '8px',
-        fontSize: '13px',
-        letterSpacing: '0.02em',
-        color: 'var(--ink-tertiary)',
-        maxWidth: '900px',
-      }}
-    >
-      {label}
-    </div>
-  )
-}
-
 function SectionHeading({ label, title }: { label: string; title: string }) {
   return (
     <div style={{ marginBottom: '28px' }}>
@@ -407,8 +388,6 @@ function RivyCaseStudy() {
           alt="Three step journey: apply, get approved, hit the road"
           caption="Apply. Get approved. Hit the road. The shape of a financing journey when every step is designed on purpose, not just the approval in the middle."
         />
-
-        <Placeholder label="Placeholder — customer story. A short account from a household or business owner on what changed after financing, once one can be shared publicly." />
       </section>
 
       {/* Section 4 */}
@@ -445,8 +424,6 @@ function RivyCaseStudy() {
           alt="Rivy app store listing showing financing offers and EnergyStack storefront screens"
           caption="The financing experience end to end — from receiving a loan offer to shopping solar equipment through EnergyStack, inside the Rivy app."
         />
-
-        <Placeholder label="Placeholder — systems map. A diagram of how financing, credit, onboarding, merchant tools, and repayment connect across the product." />
       </section>
 
       {/* Section 5 */}
@@ -480,8 +457,6 @@ function RivyCaseStudy() {
             </div>
           ))}
         </div>
-
-        <Placeholder label="Placeholder — impact metrics. e.g. applications processed, approval time, repayment performance, households and businesses served, once cleared for public sharing." />
       </section>
 
       <Rule />
