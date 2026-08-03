@@ -128,7 +128,7 @@ export default function Portfolio() {
               margin: '0 0 40px',
             }}
           >
-            Product Manager
+            Senior Product Designer
           </p>
 
           {/* Bio */}
