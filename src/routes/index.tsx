@@ -50,6 +50,7 @@ const socials = [
   { label: 'Instagram', href: 'https://www.instagram.com/tayoadebayo.m/' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tayoadebayo/' },
   { label: 'Email', href: 'mailto:contact@tayo.work' },
+  { label: 'Toptal Network', href: 'https://www.toptal.com/designers/resume/tayo-adebayo' },
 ]
 
 export default function Portfolio() {
