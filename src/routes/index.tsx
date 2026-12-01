@@ -9,25 +9,25 @@ const projects = [
     name: 'Rivy',
     description: 'Climate finance infrastructure powering clean energy access in Africa.',
     category: 'Climate · Finance',
-    url: '/work/rivy',
+    url: '/rivy',
   },
   {
     name: 'Energystack',
     description: 'A curated storefront for reliable solar products in Nigeria.',
     category: 'E-commerce · Energy',
-    url: 'https://energystack.rivy.co/',
+    url: '/energystack',
   },
   {
     name: 'Leafmover',
     description: 'A modern platform helping African businesses run and grow online.',
     category: 'SaaS · Commerce',
-    url: '/work/leafmover',
+    url: '/leafmover',
   },
   {
     name: 'Copicart',
     description: 'An ecommerce marketplace built for modern African brands.',
     category: 'Marketplace',
-    url: '#',
+    url: '/copicart',
   },
 ]
 

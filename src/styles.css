@@ -222,3 +222,360 @@
   text-transform: uppercase;
   color: var(--ink-secondary);
 }
+
+/* ───────────────────────── Case studies (/leafmover, /copicart) ─────────────────────────
+   A narrow column of small text, live demos that break out wider, captions in grey. */
+
+.case {
+  --case-bg: #fdfdfc;
+  --case-ink: #111111;
+  --case-soft: rgba(0, 0, 0, 0.4);
+  --case-softer: rgba(0, 0, 0, 0.3);
+  --case-line: rgba(0, 0, 0, 0.08);
+  --case-panel: #f4f4f2;
+  --case-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --case-script: 'Caveat', 'Bradley Hand', cursive;
+  background: var(--case-bg);
+  color: var(--case-ink);
+  font-family: var(--case-font);
+  font-feature-settings: 'cv11', 'ss01';
+  min-height: 100vh;
+  padding: 72px 24px 120px;
+}
+
+.case-article {
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.case-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 460;
+  color: var(--case-soft);
+  text-decoration: none;
+  margin-bottom: 44px;
+  transition: color 0.15s ease;
+}
+.case-back:hover { color: var(--case-ink); }
+
+.case-article > header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 8px;
+}
+.case-article > header h1,
+.case-article > header time {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.09px;
+  margin: 0;
+}
+.case-article > header h1 { font-weight: 500; }
+.case-article > header time { color: var(--case-soft); font-weight: 460; }
+
+.case-article p,
+.case-article li,
+.case-article dd,
+.case-article dt {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 460;
+  letter-spacing: -0.09px;
+  margin: 0;
+}
+.case-article strong { font-weight: 600; }
+.case-article > p,
+.case-article > .case-note { padding-top: 16px; }
+.case-article .soft { color: var(--case-soft); }
+
+.case-article a.case-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 0, 0, 0.18);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+.case-article a.case-link:hover { text-decoration-color: var(--case-ink); }
+
+/* Section heading with a hairline running to the edge */
+.case-article > h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 560;
+  letter-spacing: -0.09px;
+  margin: 0;
+  padding-top: 52px;
+}
+.case-article > h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--case-line);
+}
+
+/* Facts under the title */
+.case-facts {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  row-gap: 2px;
+  padding-top: 16px;
+}
+.case-facts dt { color: var(--case-soft); }
+
+/* Superscript footnote refs */
+.case-article sup {
+  display: inline-block;
+  padding-left: 0.35em;
+  font-size: 0.6em;
+  line-height: 1;
+  color: rgba(18, 18, 18, 0.5);
+}
+.case-article sup a { color: inherit; text-decoration: none; }
+
+/* Figures: column width by default, wide ones break out of the column */
+.case-figure { margin: 40px 0 48px; }
+.case-figure figcaption {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--case-soft);
+  text-align: center;
+  margin-top: 14px;
+  text-wrap: balance;
+}
+.case-wide {
+  width: min(1040px, calc(100vw - 32px));
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Handwritten margin note */
+.case-note { position: relative; }
+.case-note-mark {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 6px;
+  color: #4a4a4a;
+  font-family: var(--case-script);
+  font-size: 22px;
+  line-height: 1;
+}
+.case-note-mark svg { flex-shrink: 0; margin-top: -6px; }
+
+/* Footnotes */
+.case-footnotes {
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--case-line);
+}
+.case-footnotes h3 {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--case-soft);
+  margin: 0 0 12px;
+}
+.case-footnotes ol { margin: 0; padding-left: 16px; display: grid; gap: 10px; }
+.case-footnotes li { font-size: 12px; line-height: 18px; color: var(--case-soft); }
+.case-footnotes li a { color: inherit; text-decoration: none; margin-left: 4px; }
+
+/* ─── Live demo panel ─── */
+.demo {
+  background: var(--case-panel);
+  border-radius: 20px;
+  padding: 28px 28px 0;
+  overflow: hidden;
+}
+.demo-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.demo-scaled { transform-origin: top left; }
+
+.demo-phone {
+  background: #0c0c0c;
+  border-radius: 58px;
+  padding: 12px;
+}
+.demo-phone-screen {
+  position: relative;
+  border-radius: 46px;
+  overflow: hidden;
+  background: #fff;
+}
+.demo-phone-screen::before {
+  /* the island */
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 11px;
+  left: 50%;
+  width: 120px;
+  height: 34px;
+  margin-left: -60px;
+  border-radius: 20px;
+  background: #0c0c0c;
+  pointer-events: none;
+}
+
+.demo-window {
+  background: #fff;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.demo-window-bar {
+  height: 40px;
+  display: grid;
+  grid-template-columns: 80px 1fr 80px;
+  align-items: center;
+  padding: 0 14px;
+  background: #f7f7f6;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.demo-lights { display: flex; gap: 7px; }
+.demo-lights i { width: 11px; height: 11px; border-radius: 50%; background: #dcdcd8; }
+.demo-address {
+  justify-self: center;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  line-height: 24px;
+  padding: 0 14px;
+  border-radius: 7px;
+  background: #ececea;
+  color: rgba(0, 0, 0, 0.55);
+  min-width: 220px;
+  text-align: center;
+}
+
+.demo iframe { display: block; border: 0; background: #fff; }
+
+.demo-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--case-soft);
+  background: #fff;
+  transition: opacity 0.3s ease;
+}
+
+/* Controls under the stage */
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 16px 0 18px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.demo-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.05);
+}
+.demo-switch button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 500;
+  color: var(--case-soft);
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.demo-switch button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--case-ink);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.demo-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  flex: 1;
+  justify-content: center;
+}
+.demo-jumps button,
+.demo-actions button,
+.demo-actions a {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  font: inherit;
+  color: var(--case-soft);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.demo-jumps button span { margin-right: 6px; color: var(--case-softer); font-variant-numeric: tabular-nums; }
+.demo-jumps button:hover,
+.demo-actions button:hover,
+.demo-actions a:hover,
+.demo-jumps button[aria-current='true'] { color: var(--case-ink); }
+.demo-actions { display: flex; gap: 14px; }
+
+@media (max-width: 640px) {
+  .case { padding: 40px 20px 96px; }
+  .demo { padding: 16px 16px 0; border-radius: 16px; }
+  .demo-bar { justify-content: center; }
+  .demo-jumps { order: 3; flex-basis: 100%; }
+  .case-wide { width: calc(100vw - 16px); }
+}
+
+.case-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--case-panel);
+}
+.case-swatch {
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+.case-swatch span:last-child { opacity: 0.6; font-variant-numeric: tabular-nums; }
+.demo-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 30px 0 36px;
+  font-family: -apple-system, 'SF Pro Text', var(--case-font);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}

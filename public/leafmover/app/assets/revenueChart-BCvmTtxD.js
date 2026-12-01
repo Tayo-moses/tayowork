@@ -1,0 +1,1 @@
+function m(e){var n;if(typeof e=="number")return Number.isFinite(e)?Math.max(0,e):0;const t=String(e??"").replace(/[₦,\s]/g,"").match(/^([\d.]+)([kmb])?$/i);if(!t)return 0;const r=Number(t[1])*({k:1e3,m:1e6,b:1e9}[(n=t[2])==null?void 0:n.toLowerCase()]||1);return Number.isFinite(r)?r:0}export{m as p};

@@ -1,0 +1,1 @@
+function t(n){const i=String(n.direction||n.transactionType||n.type||"").toLowerCase();return["withdrawal","withdraw","payout","debit","outgoing"].includes(i)||Number(n.amount??n.price)<0?"outgoing":["payment","sale","credit","incoming","purchase"].includes(i)?"incoming":n.payoutId||n.payout_id?"outgoing":"incoming"}export{t};

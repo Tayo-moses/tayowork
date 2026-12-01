@@ -9,14 +9,29 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as RivyRouteImport } from './routes/rivy'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as LeafmoverRouteImport } from './routes/leafmover'
+import { Route as EnergystackRouteImport } from './routes/energystack'
+import { Route as CopicartRouteImport } from './routes/copicart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkRivyRouteImport } from './routes/work/rivy'
 import { Route as WorkLeafmoverRouteImport } from './routes/work/leafmover'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as RivyAppSplatRouteImport } from './routes/rivy_.app.$'
+import { Route as RivyAffiliatesSplatRouteImport } from './routes/rivy_.affiliates.$'
+import { Route as LeafmoverAppSplatRouteImport } from './routes/leafmover_.app.$'
+import { Route as EnergystackAppSplatRouteImport } from './routes/energystack_.app.$'
+import { Route as CopicartStoreSplatRouteImport } from './routes/copicart_.store.$'
+import { Route as CopicartBusinessSplatRouteImport } from './routes/copicart_.business.$'
 
+const RivyRoute = RivyRouteImport.update({
+  id: '/rivy',
+  path: '/rivy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResumeRoute = ResumeRouteImport.update({
   id: '/resume',
   path: '/resume',
@@ -25,6 +40,21 @@ const ResumeRoute = ResumeRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeafmoverRoute = LeafmoverRouteImport.update({
+  id: '/leafmover',
+  path: '/leafmover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnergystackRoute = EnergystackRouteImport.update({
+  id: '/energystack',
+  path: '/energystack',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CopicartRoute = CopicartRouteImport.update({
+  id: '/copicart',
+  path: '/copicart',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -52,77 +82,184 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RivyAppSplatRoute = RivyAppSplatRouteImport.update({
+  id: '/rivy_/app/$',
+  path: '/rivy/app/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RivyAffiliatesSplatRoute = RivyAffiliatesSplatRouteImport.update({
+  id: '/rivy_/affiliates/$',
+  path: '/rivy/affiliates/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeafmoverAppSplatRoute = LeafmoverAppSplatRouteImport.update({
+  id: '/leafmover_/app/$',
+  path: '/leafmover/app/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnergystackAppSplatRoute = EnergystackAppSplatRouteImport.update({
+  id: '/energystack_/app/$',
+  path: '/energystack/app/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CopicartStoreSplatRoute = CopicartStoreSplatRouteImport.update({
+  id: '/copicart_/store/$',
+  path: '/copicart/store/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CopicartBusinessSplatRoute = CopicartBusinessSplatRouteImport.update({
+  id: '/copicart_/business/$',
+  path: '/copicart/business/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/copicart': typeof CopicartRoute
+  '/energystack': typeof EnergystackRoute
+  '/leafmover': typeof LeafmoverRoute
   '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
+  '/rivy': typeof RivyRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/work/leafmover': typeof WorkLeafmoverRoute
   '/work/rivy': typeof WorkRivyRoute
+  '/copicart/business/$': typeof CopicartBusinessSplatRoute
+  '/copicart/store/$': typeof CopicartStoreSplatRoute
+  '/energystack/app/$': typeof EnergystackAppSplatRoute
+  '/leafmover/app/$': typeof LeafmoverAppSplatRoute
+  '/rivy/affiliates/$': typeof RivyAffiliatesSplatRoute
+  '/rivy/app/$': typeof RivyAppSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/copicart': typeof CopicartRoute
+  '/energystack': typeof EnergystackRoute
+  '/leafmover': typeof LeafmoverRoute
   '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
+  '/rivy': typeof RivyRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/work/leafmover': typeof WorkLeafmoverRoute
   '/work/rivy': typeof WorkRivyRoute
+  '/copicart/business/$': typeof CopicartBusinessSplatRoute
+  '/copicart/store/$': typeof CopicartStoreSplatRoute
+  '/energystack/app/$': typeof EnergystackAppSplatRoute
+  '/leafmover/app/$': typeof LeafmoverAppSplatRoute
+  '/rivy/affiliates/$': typeof RivyAffiliatesSplatRoute
+  '/rivy/app/$': typeof RivyAppSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/copicart': typeof CopicartRoute
+  '/energystack': typeof EnergystackRoute
+  '/leafmover': typeof LeafmoverRoute
   '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
+  '/rivy': typeof RivyRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/work/leafmover': typeof WorkLeafmoverRoute
   '/work/rivy': typeof WorkRivyRoute
+  '/copicart_/business/$': typeof CopicartBusinessSplatRoute
+  '/copicart_/store/$': typeof CopicartStoreSplatRoute
+  '/energystack_/app/$': typeof EnergystackAppSplatRoute
+  '/leafmover_/app/$': typeof LeafmoverAppSplatRoute
+  '/rivy_/affiliates/$': typeof RivyAffiliatesSplatRoute
+  '/rivy_/app/$': typeof RivyAppSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/contact'
+    | '/copicart'
+    | '/energystack'
+    | '/leafmover'
     | '/projects'
     | '/resume'
+    | '/rivy'
     | '/blog/$slug'
     | '/work/leafmover'
     | '/work/rivy'
+    | '/copicart/business/$'
+    | '/copicart/store/$'
+    | '/energystack/app/$'
+    | '/leafmover/app/$'
+    | '/rivy/affiliates/$'
+    | '/rivy/app/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/contact'
+    | '/copicart'
+    | '/energystack'
+    | '/leafmover'
     | '/projects'
     | '/resume'
+    | '/rivy'
     | '/blog/$slug'
     | '/work/leafmover'
     | '/work/rivy'
+    | '/copicart/business/$'
+    | '/copicart/store/$'
+    | '/energystack/app/$'
+    | '/leafmover/app/$'
+    | '/rivy/affiliates/$'
+    | '/rivy/app/$'
   id:
     | '__root__'
     | '/'
     | '/contact'
+    | '/copicart'
+    | '/energystack'
+    | '/leafmover'
     | '/projects'
     | '/resume'
+    | '/rivy'
     | '/blog/$slug'
     | '/work/leafmover'
     | '/work/rivy'
+    | '/copicart_/business/$'
+    | '/copicart_/store/$'
+    | '/energystack_/app/$'
+    | '/leafmover_/app/$'
+    | '/rivy_/affiliates/$'
+    | '/rivy_/app/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactRoute: typeof ContactRoute
+  CopicartRoute: typeof CopicartRoute
+  EnergystackRoute: typeof EnergystackRoute
+  LeafmoverRoute: typeof LeafmoverRoute
   ProjectsRoute: typeof ProjectsRoute
   ResumeRoute: typeof ResumeRoute
+  RivyRoute: typeof RivyRoute
   BlogSlugRoute: typeof BlogSlugRoute
   WorkLeafmoverRoute: typeof WorkLeafmoverRoute
   WorkRivyRoute: typeof WorkRivyRoute
+  CopicartBusinessSplatRoute: typeof CopicartBusinessSplatRoute
+  CopicartStoreSplatRoute: typeof CopicartStoreSplatRoute
+  EnergystackAppSplatRoute: typeof EnergystackAppSplatRoute
+  LeafmoverAppSplatRoute: typeof LeafmoverAppSplatRoute
+  RivyAffiliatesSplatRoute: typeof RivyAffiliatesSplatRoute
+  RivyAppSplatRoute: typeof RivyAppSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/rivy': {
+      id: '/rivy'
+      path: '/rivy'
+      fullPath: '/rivy'
+      preLoaderRoute: typeof RivyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resume': {
       id: '/resume'
       path: '/resume'
@@ -135,6 +272,27 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leafmover': {
+      id: '/leafmover'
+      path: '/leafmover'
+      fullPath: '/leafmover'
+      preLoaderRoute: typeof LeafmoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/energystack': {
+      id: '/energystack'
+      path: '/energystack'
+      fullPath: '/energystack'
+      preLoaderRoute: typeof EnergystackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/copicart': {
+      id: '/copicart'
+      path: '/copicart'
+      fullPath: '/copicart'
+      preLoaderRoute: typeof CopicartRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -172,17 +330,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rivy_/app/$': {
+      id: '/rivy_/app/$'
+      path: '/rivy/app/$'
+      fullPath: '/rivy/app/$'
+      preLoaderRoute: typeof RivyAppSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rivy_/affiliates/$': {
+      id: '/rivy_/affiliates/$'
+      path: '/rivy/affiliates/$'
+      fullPath: '/rivy/affiliates/$'
+      preLoaderRoute: typeof RivyAffiliatesSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leafmover_/app/$': {
+      id: '/leafmover_/app/$'
+      path: '/leafmover/app/$'
+      fullPath: '/leafmover/app/$'
+      preLoaderRoute: typeof LeafmoverAppSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/energystack_/app/$': {
+      id: '/energystack_/app/$'
+      path: '/energystack/app/$'
+      fullPath: '/energystack/app/$'
+      preLoaderRoute: typeof EnergystackAppSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/copicart_/store/$': {
+      id: '/copicart_/store/$'
+      path: '/copicart/store/$'
+      fullPath: '/copicart/store/$'
+      preLoaderRoute: typeof CopicartStoreSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/copicart_/business/$': {
+      id: '/copicart_/business/$'
+      path: '/copicart/business/$'
+      fullPath: '/copicart/business/$'
+      preLoaderRoute: typeof CopicartBusinessSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
+  CopicartRoute: CopicartRoute,
+  EnergystackRoute: EnergystackRoute,
+  LeafmoverRoute: LeafmoverRoute,
   ProjectsRoute: ProjectsRoute,
   ResumeRoute: ResumeRoute,
+  RivyRoute: RivyRoute,
   BlogSlugRoute: BlogSlugRoute,
   WorkLeafmoverRoute: WorkLeafmoverRoute,
   WorkRivyRoute: WorkRivyRoute,
+  CopicartBusinessSplatRoute: CopicartBusinessSplatRoute,
+  CopicartStoreSplatRoute: CopicartStoreSplatRoute,
+  EnergystackAppSplatRoute: EnergystackAppSplatRoute,
+  LeafmoverAppSplatRoute: LeafmoverAppSplatRoute,
+  RivyAffiliatesSplatRoute: RivyAffiliatesSplatRoute,
+  RivyAppSplatRoute: RivyAppSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

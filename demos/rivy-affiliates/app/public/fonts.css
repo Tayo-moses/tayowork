@@ -1,0 +1,25 @@
+/* Degular Display ships with the portfolio (public/fonts/degular). Kept out of the bundle so the build never copies the files. */
+@font-face {
+  font-family: "Degular Display";
+  src: url("/fonts/degular/DegularDisplay-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Degular Display";
+  src: url("/fonts/degular/DegularDisplay-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Degular Display";
+  src: url("/fonts/degular/DegularDisplay-Semibold.otf") format("opentype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Degular Display";
+  src: url("/fonts/degular/DegularDisplay-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}

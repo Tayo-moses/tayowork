@@ -1,0 +1,7 @@
+{
+  "delivery_fee_mode": "per_item",
+  "express_delivery_fee": "1500",
+  "express_open_hour": "8",
+  "express_close_hour": "20",
+  "delivery_hub_area": "Ikeja"
+}

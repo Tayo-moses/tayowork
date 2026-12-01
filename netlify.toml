@@ -5,3 +5,83 @@
   command = "npm run dev"
   targetPort = 3000
   port = 8888
+
+# The Leafmover case study moved, with a live demo of the dashboard
+[[redirects]]
+  from = "/work/leafmover"
+  to = "/leafmover"
+  status = 301
+
+# The Rivy case study moved too, with the app, the affiliates page and the brand in motion
+[[redirects]]
+  from = "/work/rivy"
+  to = "/rivy"
+  status = 301
+
+# Live demos are single-page apps served from public/. Real files are served as they are;
+# deep links fall back to each demo's index.html (src/lib/demo-fallback.ts does the same in the app).
+[[redirects]]
+  from = "/leafmover/app/*"
+  to = "/leafmover/app/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/copicart/store/*"
+  to = "/copicart/store/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/copicart/business/*"
+  to = "/copicart/business/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/energystack/app/*"
+  to = "/energystack/app/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/rivy/app/*"
+  to = "/rivy/app/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/rivy/affiliates/*"
+  to = "/rivy/affiliates/index.html"
+  status = 200
+
+# Demo bundles have hashed names, so they can be cached for good
+[[headers]]
+  for = "/leafmover/app/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/copicart/store/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/copicart/business/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/energystack/app/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/rivy/app/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/rivy/affiliates/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
