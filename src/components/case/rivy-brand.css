@@ -1,0 +1,616 @@
+/* Rivy brand in motion, for the /rivy case study.
+   Every motion is rebuilt in CSS from the descriptions in Rivy's motion guide.
+   Figures only animate while on screen ([data-run='on']), and with reduced motion
+   each one rests on a still that shows the idea. */
+
+@font-face {
+  font-family: 'Rivy Degular';
+  src: url('/fonts/degular/DegularDisplay-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rivy Degular';
+  src: url('/fonts/degular/DegularDisplay-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rivy Degular';
+  src: url('/fonts/degular/DegularDisplay-Semibold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rivy Degular';
+  src: url('/fonts/degular/DegularDisplay-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.rv {
+  --rv-green: #13d9a9;
+  --rv-midnight: #0e2316;
+  --rv-mint: #f4fff1;
+  --rv-breeze: #5cd1f4;
+  --rv-blue: #00294d;
+  --rv-sunrise: #fbc56f;
+  --rv-sunset: #ff7646;
+  --rv-font: 'Rivy Degular', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --rv-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  font-family: var(--rv-font);
+  position: relative;
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+.rv svg { display: block; }
+
+/* Loops hold still while the figure is off screen */
+.rv[data-run='off'] *,
+.rv[data-run='off'] *::before,
+.rv[data-run='off'] *::after {
+  animation-play-state: paused !important;
+}
+
+/* ───────────── 1. Logo build: Access, then Scale ───────────── */
+
+.rv-build {
+  aspect-ratio: 16 / 9;
+  max-height: 480px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: var(--rv-midnight);
+  overflow: hidden;
+  cursor: pointer;
+}
+.rv-build-logo {
+  width: min(44%, 420px);
+  height: auto;
+  overflow: visible;
+}
+.rv-build-outline {
+  fill: none;
+  stroke: var(--rv-green);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  transform-box: view-box;
+}
+.rv-build-piece { fill: var(--rv-green); }
+.rv-build-letter { fill: var(--rv-mint); }
+
+/* Set up (hidden, paused) once JS knows motion is fine, then played when in view */
+.rv-build[data-phase='ready'] *,
+.rv-build[data-phase='ready'] *::before,
+.rv-build[data-phase='ready'] *::after {
+  animation-play-state: paused !important;
+}
+.rv-build:is([data-phase='ready'], [data-phase='play']) .rv-build-o1 {
+  animation:
+    rv-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both,
+    rv-fade-out 0.55s ease 2s forwards;
+}
+/* Each plane starts as a copy of the one before, then grows into place */
+.rv-build:is([data-phase='ready'], [data-phase='play']) .rv-build-o2 {
+  transform-origin: 127.45px 167px;
+  animation:
+    rv-copy-2 0.75s var(--rv-ease-out) 0.82s both,
+    rv-fade-out 0.55s ease 2.05s forwards;
+}
+.rv-build:is([data-phase='ready'], [data-phase='play']) .rv-build-o3 {
+  transform-origin: 176.87px 167px;
+  animation:
+    rv-copy-3 0.75s var(--rv-ease-out) 1.3s both,
+    rv-fade-out 0.55s ease 2.1s forwards;
+}
+.rv-build:is([data-phase='ready'], [data-phase='play']) .rv-build-piece {
+  animation: rv-fade-in 0.5s ease calc(1.95s + var(--i) * 0.1s) both;
+}
+.rv-build:is([data-phase='ready'], [data-phase='play']) .rv-build-letter {
+  animation: rv-settle 0.6s var(--rv-ease-out) calc(2.3s + var(--i) * 0.07s) both;
+}
+.rv-build:is([data-phase='ready'], [data-phase='play']) .rv-build-dot {
+  animation: rv-drop 0.55s cubic-bezier(0.3, 1.35, 0.5, 1) 2.72s both;
+}
+
+@keyframes rv-draw {
+  from { stroke-dashoffset: 1; opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes rv-copy-2 {
+  0% { opacity: 0; transform: translate(-54.45px, 0) scale(0.78); }
+  1% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes rv-copy-3 {
+  0% { opacity: 0; transform: translate(-49.42px, 0) scale(0.93); }
+  1% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes rv-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes rv-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rv-settle {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rv-drop {
+  from { opacity: 0; transform: translateY(-22px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rv-replay {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  background: rgba(244, 255, 241, 0.07);
+  color: rgba(244, 255, 241, 0.62);
+  font-family: var(--case-font, 'Inter', sans-serif);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.rv-replay:hover {
+  color: var(--rv-mint);
+  background: rgba(244, 255, 241, 0.13);
+}
+.rv-replay:focus-visible,
+.rv-fx-glint:focus-visible {
+  outline: 2px solid var(--rv-green);
+  outline-offset: 2px;
+}
+
+/* ───────────── 2. Motion behaviours: Glow, Swirl, Ripple, Rivulet ───────────── */
+
+.rv-mb {
+  aspect-ratio: 2 / 1;
+  max-height: 500px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 20px;
+  background: #000;
+}
+.rv-mb-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.rv-mb-tile svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rv-mb-tile svg * { transform-box: view-box; transform-origin: 0 0; }
+.rv-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 3px 12px 4px;
+  border-radius: 5px;
+  color: #000;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Glow: a spark runs round the plane, then it lights up and blooms */
+.rv-glow-bloom {
+  opacity: 0.75;
+  animation: rv-glow-bloom 4.2s ease-in-out infinite;
+}
+.rv-glow-plane {
+  fill: var(--rv-green);
+  fill-opacity: 0.9;
+  stroke: var(--rv-green);
+  stroke-opacity: 0.4;
+  stroke-width: 1.5;
+  animation: rv-glow-plane 4.2s ease-in-out infinite;
+}
+.rv-glow-trail,
+.rv-glow-spark {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.rv-glow-trail {
+  stroke: var(--rv-green);
+  stroke-width: 2;
+  stroke-dasharray: 0.22 0.78;
+  animation: rv-glow-trail 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.rv-glow-spark {
+  stroke: var(--rv-mint);
+  stroke-width: 3;
+  stroke-dasharray: 0.05 0.95;
+  animation: rv-glow-spark 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes rv-glow-trail {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  5% { opacity: 0.55; }
+  32% { opacity: 0.55; }
+  36% { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes rv-glow-spark {
+  0% { stroke-dashoffset: 0.83; opacity: 0; }
+  5% { opacity: 1; }
+  32% { opacity: 1; }
+  36% { stroke-dashoffset: -0.17; opacity: 0; }
+  100% { stroke-dashoffset: -0.17; opacity: 0; }
+}
+@keyframes rv-glow-plane {
+  0%, 33% { fill-opacity: 0; stroke-opacity: 0.4; }
+  40% { fill-opacity: 1; stroke-opacity: 1; }
+  72% { fill-opacity: 0.85; stroke-opacity: 0.8; }
+  100% { fill-opacity: 0; stroke-opacity: 0.4; }
+}
+@keyframes rv-glow-bloom {
+  0%, 34% { opacity: 0; transform: scale(0.35); }
+  46% { opacity: 1; transform: scale(1); }
+  75% { opacity: 0.55; transform: scale(1.06); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
+/* Swirl: planes flow round and in toward a warm centre, in two arms */
+.rv-swirl-core {
+  opacity: 0.8;
+  animation: rv-breathe 4.5s ease-in-out infinite alternate;
+}
+.rv-swirl-p {
+  fill: var(--rv-sunrise);
+  animation: rv-swirl 9s linear infinite;
+}
+@keyframes rv-swirl {
+  0% { opacity: 0; transform: rotate(0deg) translateX(214px) scale(0.85); }
+  14% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(300deg) translateX(6px) scale(0.06); }
+}
+@keyframes rv-breathe {
+  from { opacity: 0.55; transform: scale(0.9); }
+  to { opacity: 0.9; transform: scale(1.08); }
+}
+
+/* Ripple: one plane taps, and outlines of it spread outward */
+.rv-ripple-ring {
+  fill: none;
+  stroke: var(--rv-breeze);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  animation: rv-ripple 4s cubic-bezier(0.15, 0.55, 0.35, 1) infinite;
+}
+.rv-ripple-core {
+  fill: var(--rv-breeze);
+  animation: rv-tap 1s ease-in-out infinite;
+}
+@keyframes rv-ripple {
+  0% { opacity: 0; transform: scale(0.42); }
+  6% { opacity: 1; }
+  100% { opacity: 0; transform: scale(3.6); }
+}
+@keyframes rv-tap {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(0.86); }
+  34% { transform: scale(1.04); }
+  50% { transform: scale(1); }
+}
+
+/* Rivulet: steady streams of planes, always moving at the same pace */
+.rv-riv-stream {
+  fill: var(--rv-sunset);
+  animation: rv-riv 7s linear infinite;
+}
+.rv-riv-stream.is-far {
+  fill: none;
+  stroke: var(--rv-sunset);
+  stroke-width: 1;
+  opacity: 0.55;
+  animation-duration: 10.5s;
+}
+.rv-riv-stream.is-far path { vector-effect: non-scaling-stroke; }
+@keyframes rv-riv {
+  from { transform: translateX(0); }
+  to { transform: translateX(240px); }
+}
+
+/* ───────────── 3. Effects: Glint and Wave ───────────── */
+
+.rv-fx {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.rv-fx-panel {
+  position: relative;
+  aspect-ratio: 8 / 7;
+  max-height: 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.rv-fx-glint {
+  gap: 28px;
+  background: var(--rv-midnight);
+  color: var(--rv-mint);
+}
+.rv-fx-wave {
+  background: var(--rv-mint);
+  color: var(--rv-midnight);
+  box-shadow: inset 0 0 0 1px rgba(14, 35, 22, 0.07);
+}
+.rv-fx-label {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.rv-fx-label i {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
+/* Glint on type: a band of light crosses the words.
+   (.rv raises these above the case column's own paragraph rule.) */
+.rv .rv-glint-text {
+  margin: 0;
+  font-size: clamp(32px, 4.4vw, 46px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  color: transparent;
+  background-image: linear-gradient(
+    105deg,
+    var(--rv-green) 0%,
+    var(--rv-green) 42%,
+    #c4fbea 47%,
+    #ffffff 50%,
+    #c4fbea 53%,
+    var(--rv-green) 58%,
+    var(--rv-green) 100%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: rv-glint-type 7s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+}
+@keyframes rv-glint-type {
+  0% { background-position: 100% 0; }
+  20%, 100% { background-position: 0% 0; }
+}
+
+/* The image card from the identity guide (outer radius 25, inner 14, 11 between), scaled down */
+.rv-card {
+  width: min(250px, 62%);
+  padding: 10px;
+  border-radius: 22px;
+  background: var(--rv-green);
+}
+.rv-card-img {
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  aspect-ratio: 4 / 3;
+  isolation: isolate;
+}
+.rv-card-img svg { width: 100%; height: 100%; }
+.rv-card-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.28) 50%, transparent 62%);
+  transform: translateX(-110%);
+  animation: rv-glint-sheen 7s cubic-bezier(0.45, 0, 0.3, 1) 0.35s infinite;
+}
+.rv-solar-glint {
+  transform: translateX(-80px);
+  animation: rv-glint-panel 7s cubic-bezier(0.45, 0, 0.3, 1) 0.35s infinite;
+}
+@keyframes rv-glint-sheen {
+  0% { transform: translateX(-110%); }
+  22%, 100% { transform: translateX(110%); }
+}
+@keyframes rv-glint-panel {
+  0% { transform: translateX(-80px); }
+  22%, 100% { transform: translateX(300px); }
+}
+.rv-card-cap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 4px 2px;
+  color: var(--rv-midnight);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.rv-card-cap i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rv-sunset);
+}
+
+/* Wave on type: each letter carries echoes that trail it as the wave passes */
+.rv .rv-wave {
+  display: flex;
+  margin: 0;
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.rv-wave-l { position: relative; display: block; }
+.rv-wave-l > span { display: block; }
+.rv-wave-m {
+  position: relative;
+  animation: rv-wave 3.8s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--i) * 55ms) infinite;
+}
+.rv-wave-e {
+  position: absolute;
+  inset: 0;
+  color: var(--rv-green);
+  opacity: 0;
+  animation: rv-wave-echo 3.8s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--i) * 55ms + var(--e) * 85ms) infinite;
+}
+@keyframes rv-wave {
+  0%, 42%, 100% { transform: translateY(0); }
+  14% { transform: translateY(-0.3em); }
+  28% { transform: translateY(0.05em); }
+}
+@keyframes rv-wave-echo {
+  0%, 42%, 100% { transform: translateY(0); opacity: 0; }
+  5% { opacity: var(--o); }
+  14% { transform: translateY(-0.3em); }
+  28% { transform: translateY(0.05em); opacity: var(--o); }
+  36% { opacity: 0; }
+}
+
+/* ───────────── 4. Pattern: faded, framed and sliced, turning slowly ───────────── */
+
+.rv-pat {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  height: min(460px, 46vw);
+}
+.rv-pat-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.rv-pat-frame {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 16px;
+  background: var(--rv-midnight);
+}
+.rv-pat-faded { grid-row: 1 / span 2; display: grid; place-items: center; }
+.rv-pat-layer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  animation:
+    rv-turn 150s linear infinite,
+    rv-zoom 24s ease-in-out infinite alternate;
+}
+.rv-pat-layer svg { width: 100%; height: 100%; }
+.rv-pat-faded .rv-pat-layer { opacity: 0.13; }
+.rv-pat-faded .rv-logo {
+  position: relative;
+  width: min(46%, 340px);
+  height: auto;
+}
+.rv-pat-window {
+  position: absolute;
+  inset: 15%;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--rv-mint);
+}
+.rv-pat-window svg { width: 22%; height: auto; }
+.rv-pat-slice {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 82%;
+  aspect-ratio: 2 / 1;
+  translate: -50% 0;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  isolation: isolate;
+}
+.rv-pat-slice .rv-pat-layer { top: 100%; animation-duration: 110s, 24s; }
+@keyframes rv-turn { to { rotate: 360deg; } }
+@keyframes rv-zoom { from { scale: 1; } to { scale: 1.12; } }
+
+/* ───────────── Phones ───────────── */
+
+@media (max-width: 640px) {
+  .rv-build { aspect-ratio: 4 / 3; border-radius: 16px; }
+  .rv-build-logo { width: 62%; }
+  .rv-replay { right: 10px; bottom: 10px; }
+
+  .rv-mb { aspect-ratio: 1; padding: 6px; gap: 6px; border-radius: 16px; }
+  .rv-mb-tile { border-radius: 8px; }
+  .rv-tag { left: 8px; bottom: 8px; padding: 2px 8px 3px; border-radius: 4px; font-size: 12px; line-height: 16px; }
+
+  .rv-fx { grid-template-columns: 1fr; }
+  .rv-fx-panel { aspect-ratio: 1 / 0.92; border-radius: 16px; }
+  .rv-fx-wave { aspect-ratio: 16 / 11; }
+  .rv-fx-glint { gap: 20px; }
+  .rv-fx-label { top: 14px; left: 16px; font-size: 13px; }
+  .rv-card { width: 58%; padding: 8px; border-radius: 18px; }
+  .rv-card-img { border-radius: 11px; }
+  .rv-card-cap { font-size: 13px; padding-top: 7px; }
+
+  .rv-pat { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; height: auto; }
+  .rv-pat-faded { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+  .rv-pat-framed,
+  .rv-pat-sliced { aspect-ratio: 1; }
+  .rv-pat-faded .rv-logo { width: 58%; }
+}
+
+/* ───────────── Reduced motion: still frames that show each idea ───────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .rv *,
+  .rv *::before,
+  .rv *::after {
+    animation: none !important;
+  }
+  .rv-replay { display: none; }
+  .rv-build { cursor: default; }
+  /* Wave: the echoes held in place above the word */
+  .rv-wave-e {
+    opacity: var(--o);
+    transform: translateY(calc(var(--e) * -0.1em));
+  }
+}

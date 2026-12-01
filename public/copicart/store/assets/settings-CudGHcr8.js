@@ -1,0 +1,1 @@
+var e=`per_item`,t=`1500`,n=`8`,r=`20`,i=`Ikeja`,a={delivery_fee_mode:e,express_delivery_fee:t,express_open_hour:`8`,express_close_hour:`20`,delivery_hub_area:i};export{a as default,e as delivery_fee_mode,i as delivery_hub_area,r as express_close_hour,t as express_delivery_fee,n as express_open_hour};

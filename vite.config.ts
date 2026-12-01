@@ -13,7 +13,8 @@ const config = defineConfig({
       projects: ['./tsconfig.json'],
     }),
     tailwindcss(),
-    netlify(),
+    // The site has no edge functions, and their local emulator needs a Deno version this machine may not have
+    netlify({ dev: { edgeFunctions: { enabled: false } } }),
     tanstackStart(),
     viteReact(),
   ],

@@ -1,0 +1,1 @@
+const r=typeof window<"u",t={current:null},o={current:!1};function s(){if(o.current=!0,!!r)if(window.matchMedia){const e=window.matchMedia("(prefers-reduced-motion)"),n=()=>t.current=e.matches;e.addEventListener("change",n),n()}else t.current=!1}export{r as a,o as h,s as i,t as p};

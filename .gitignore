@@ -1,2 +1,12 @@
 # Local Netlify folder
 .netlify
+
+# Dependencies and build output
+node_modules
+dist
+.DS_Store
+
+# Raw Figma exports for the Rivy demos (reference only; the builds use their own copies)
+demos/rivy/figma/
+# Figma reference screenshots for the Energystack demo (not used by the build)
+demos/energystack/figma/

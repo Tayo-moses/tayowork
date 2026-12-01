@@ -1,0 +1,1 @@
+import{h as e,n}from"./index-Gij-O5Qr.js";const r=e("rounded-sm text-app-label text-ink-strong underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-current disabled:cursor-not-allowed disabled:text-ink-disabled disabled:no-underline",n);export{r as l};
