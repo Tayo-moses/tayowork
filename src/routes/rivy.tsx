@@ -38,7 +38,7 @@ function RivyCase() {
     <CaseLayout title="Rivy" date="1 December, 2026">
       <p>
         Rivy helps households and businesses in Nigeria pay for clean energy over time: solar for homes and
-        shops, electric vehicles, and the equipment behind them. I lead product design at Rivy, and this page
+        shops, electric vehicles, and the equipment behind them. I led product design at Rivy, and this page
         shows three pieces of that work: the app, a page of the website, and the brand.
       </p>
 

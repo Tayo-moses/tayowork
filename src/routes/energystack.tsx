@@ -30,7 +30,7 @@ function EnergystackCase() {
     <CaseLayout title="Energystack" date="1 December, 2026">
       <p>
         Energystack is Rivy's shop for solar: bundles, inverters, batteries and panels, with the option to pay
-        part now and the rest monthly. I lead product design at Rivy, and this is the storefront we designed for it.
+        part now and the rest monthly. I led product design at Rivy, and this is the storefront we designed for it.
       </p>
 
       <Facts
